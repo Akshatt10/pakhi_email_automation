@@ -1,0 +1,109 @@
+{
+  "name": "Pakhi Bulk Email Sender",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "node-001",
+      "name": "When clicking 'Test workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [200, 340]
+    },
+    {
+      "parameters": { "filePath": "/data/contacts.csv" },
+      "id": "node-002",
+      "name": "Read Contact File",
+      "type": "n8n-nodes-base.readBinaryFile",
+      "typeVersion": 1,
+      "position": [400, 340]
+    },
+    {
+      "parameters": { "operation": "fromFile", "fileFormat": "csv", "options": {} },
+      "id": "node-003",
+      "name": "Parse CSV",
+      "type": "n8n-nodes-base.spreadsheetFile",
+      "typeVersion": 2,
+      "position": [600, 340]
+    },
+    {
+      "parameters": { "batchSize": 1, "options": {} },
+      "id": "node-004",
+      "name": "Loop Over Contacts",
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [800, 340]
+    },
+    {
+      "parameters": {
+        "jsCode": "const name = $input.first().json.name;\n\nconst htmlContent = `<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width,initial-scale=1.0\">\n</head>\n<body style=\"margin:0;padding:0;background-color:#FFF8F5;font-family:'Helvetica Neue',Arial,sans-serif;\">\n  <table role=\"presentation\" width=\"100%\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"background-color:#FFF8F5;\">\n    <tr>\n      <td align=\"center\" style=\"padding:30px 16px 40px;\">\n        <table role=\"presentation\" width=\"600\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" style=\"background-color:#ffffff;border-radius:16px;overflow:hidden;max-width:600px;width:100%;\">\n          <tr>\n            <td align=\"center\" style=\"padding:28px 40px 20px;background-color:#ffffff;\">\n              <a href=\"https://mypakhi.com\" target=\"_blank\" style=\"text-decoration:none;\">\n                <img src=\"https://files.catbox.moe/zoxg1u.png\" alt=\"Pakhi\" height=\"44\" style=\"display:block;height:44px;width:auto;border:0;\"/>\n              </a>\n            </td>\n          </tr>\n          <tr>\n            <td style=\"padding:0;\">\n              <a href=\"https://mypakhi.com\" target=\"_blank\" style=\"text-decoration:none;\">\n                <img src=\"https://files.catbox.moe/8emy59.png\" alt=\"Pakhi Bamboo Comfort Pack\" width=\"600\" style=\"display:block;width:100%;height:auto;border:0;\"/>\n              </a>\n            </td>\n          </tr>\n          <tr>\n            <td style=\"padding:32px 40px 12px;\">\n              <p style=\"color:#3D1A2E;font-size:18px;font-weight:600;margin:0 0 18px;line-height:1.4;\">Hey ${name} 👋</p>\n              <p style=\"color:#555555;font-size:15px;line-height:1.75;margin:0 0 16px;\">Made for long days, busy schedules, and everyday comfort.</p>\n              <p style=\"color:#3D1A2E;font-size:16px;font-weight:600;line-height:1.6;margin:0 0 16px;\">Pakhi's Bamboo Comfort Pack is now available at a limited-time offer — <span style=\"color:#E8547A;font-size:18px;\">₹319 only!</span></p>\n              <p style=\"color:#555555;font-size:15px;line-height:1.75;margin:0 0 6px;\">🌿 24 Pads + 4 Panty Liners included</p>\n              <p style=\"color:#555555;font-size:15px;line-height:1.75;margin:0 0 24px;\">🎁 And a <strong>free zip-lock pouch</strong> inside!</p>\n            </td>\n          </tr>\n          <tr>\n            <td align=\"center\" style=\"padding:0 40px 32px;\">\n              <table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\" width=\"100%\">\n                <tr>\n                  <td align=\"center\" style=\"background:linear-gradient(135deg,#E8547A,#7C4DBA);border-radius:50px;\">\n                    <a href=\"https://mypakhi.com\" target=\"_blank\" style=\"display:block;padding:16px 40px;color:#ffffff;text-decoration:none;font-size:16px;font-weight:700;letter-spacing:0.5px;text-align:center;\">Shop Now →</a>\n                  </td>\n                </tr>\n              </table>\n            </td>\n          </tr>\n          <tr>\n            <td align=\"center\" style=\"padding:0 40px 24px;\">\n              <p style=\"color:#9B7A8A;font-size:13px;margin:0 0 12px;\">Follow us for more 💜</p>\n              <table role=\"presentation\" cellpadding=\"0\" cellspacing=\"0\" border=\"0\">\n                <tr>\n                  <td style=\"padding:0 8px;\"><a href=\"https://www.instagram.com/pakhicares/\" target=\"_blank\" style=\"color:#E8547A;text-decoration:none;font-size:13px;font-weight:600;\">Instagram</a></td>\n                  <td style=\"color:#ddd;\">|</td>\n                  <td style=\"padding:0 8px;\"><a href=\"https://www.facebook.com/pakhicares\" target=\"_blank\" style=\"color:#E8547A;text-decoration:none;font-size:13px;font-weight:600;\">Facebook</a></td>\n                  <td style=\"color:#ddd;\">|</td>\n                  <td style=\"padding:0 8px;\"><a href=\"https://www.youtube.com/@pakhicares\" target=\"_blank\" style=\"color:#E8547A;text-decoration:none;font-size:13px;font-weight:600;\">YouTube</a></td>\n                </tr>\n              </table>\n            </td>\n          </tr>\n          <tr><td style=\"padding:0 40px;\"><hr style=\"border:none;border-top:1px solid #f0e0e7;margin:0;\"/></td></tr>\n          <tr>\n            <td style=\"padding:20px 40px 28px;text-align:center;background-color:#FFF8F5;\">\n              <p style=\"color:#9B7A8A;font-size:11px;line-height:1.6;margin:0;\">\n                © 2026 MooZ Care LLP · A MooZCare Initiative<br/>\n                You're receiving this because you're part of the Pakhi community.<br/>\n                <a href=\"https://mypakhi.com\" style=\"color:#E8547A;text-decoration:underline;\">Visit mypakhi.com</a>\n              </p>\n            </td>\n          </tr>\n        </table>\n      </td>\n    </tr>\n  </table>\n</body>\n</html>`;\n\n$input.first().json.emailBody = htmlContent;\nreturn $input.all();"
+      },
+      "id": "node-005",
+      "name": "Generate HTML",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1000, 340]
+    },
+    {
+      "parameters": {
+        "fromEmail": "akshattyagi1010@gmail.com",
+        "toEmail": "={{ $json.email }}",
+        "subject": "Women Are Restocking This Fast 🌸",
+        "emailType": "html",
+        "html": "={{ $json.emailBody }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "node-006",
+      "name": "Send Email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [1200, 340],
+      "credentials": {
+        "smtp": {
+          "id": "CREATE_IN_N8N",
+          "name": "Gmail SMTP"
+        }
+      }
+    },
+    {
+      "parameters": { "amount": 3, "unit": "seconds" },
+      "id": "node-007",
+      "name": "Wait 3 Seconds",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [1400, 340]
+    }
+  ],
+  "connections": {
+    "When clicking 'Test workflow'": {
+      "main": [[{ "node": "Read Contact File", "type": "main", "index": 0 }]]
+    },
+    "Read Contact File": {
+      "main": [[{ "node": "Parse CSV", "type": "main", "index": 0 }]]
+    },
+    "Parse CSV": {
+      "main": [[{ "node": "Loop Over Contacts", "type": "main", "index": 0 }]]
+    },
+    "Loop Over Contacts": {
+      "main": [
+        [],
+        [{ "node": "Generate HTML", "type": "main", "index": 0 }]
+      ]
+    },
+    "Generate HTML": {
+      "main": [[{ "node": "Send Email", "type": "main", "index": 0 }]]
+    },
+    "Send Email": {
+      "main": [[{ "node": "Wait 3 Seconds", "type": "main", "index": 0 }]]
+    },
+    "Wait 3 Seconds": {
+      "main": [[{ "node": "Loop Over Contacts", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" },
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 0,
+  "versionId": "7"
+}
